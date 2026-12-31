@@ -1,1 +1,114 @@
-
+[
+  {
+    "id": "pu-001",
+    "ders": "Peptik Ülser",
+    "konu": "PPI & İlaç Etkileşimi",
+    "tip": "spot",
+    "soru": "Klopidogrel, varfarin veya diazepam kullanan bir hastada CYP2C19 inhibisyonu nedeniyle en yüksek etkileşim riskini taşıyan PPI hangisidir; yerine hangi PPI'lar daha güvenlidir?",
+    "cevap": "Omeprazol (CYP2C19 güçlü inhibitörüdür). Yerine Pantoprazol veya Rabeprazol tercih edilir.",
+    "kontrast": "Tüm PPI'lar aynı etkileşim profiline sahip değildir: Omeprazol yüksek, Esomeprazol/Lansoprazol orta düzey etkileşim gösterir; Pantoprazol ve Rabeprazol ise en düşük CYP etkileşimine sahiptir.",
+    "mekanizma": "Omeprazol -> Güçlü CYP2C19 inhibisyonu -> Klopidogrel aktivasyonunda/ilaç metabolizmasında bozulma",
+    "kaynak": "PEPTİK ÜLSER TEDAVİSİ.pdf"
+  },
+  {
+    "id": "pu-002",
+    "ders": "Peptik Ülser",
+    "konu": "Tedavi Süreleri",
+    "tip": "spot",
+    "soru": "Proton pompası inhibitörleri (PPI) ile standart iyileşme tedavisi duodenal ülserde ve gastrik ülserde kaç hafta sürer?",
+    "cevap": "Duodenal ülserde 4 hafta, gastrik ülserde 8 hafta.",
+    "kontrast": "Süreyi karıştırma: Duodenal ülser daha hızlı iyileşir (4 hafta); gastrik ülser daha uzun tedavi (8 hafta) gerektirir.",
+    "mekanizma": "Paryetal hücre H+/K+-ATPaz irreversibl inhibisyonu -> %90 üzeri asit baskılanması -> Mukozal iyileşme",
+    "kaynak": "Peptik Ülser.pdf"
+  },
+  {
+    "id": "pu-003",
+    "ders": "Peptik Ülser",
+    "konu": "H2 Reseptör Blokerleri",
+    "tip": "spot",
+    "soru": "H2 reseptör antagonistleri günün hangi asit sekresyonunu belirgin baskılar; bu grupta en güvenli ve en çok kullanılan ajan ile hiç tercih edilmeyen ajan hangileridir?",
+    "cevap": "Nokturnal (gece) asit sekresyonunu belirgin baskılar. En güvenli/sık kullanılan: Famotidin; hiç tercih edilmeyen: Simetidin.",
+    "kontrast": "PPI'lar hem yemekle uyarılan hem nokturnal asidi güçlü baskılarken, H2 blokerleri yemekle uyarılan sekresyonda orta etkilidir. Simetidin ise kısa yarı ömür, çoklu ilaç etkileşimi ve yan etkiler nedeniyle tercih edilmez.",
+    "mekanizma": "Histamin H2 reseptör blokajı -> cAMP azalması -> Bazal/nokturnal asit sekresyonunda düşüş",
+    "kaynak": "PEPTİK ÜLSER TEDAVİSİ.pdf"
+  },
+  {
+    "id": "pu-004",
+    "ders": "Peptik Ülser",
+    "konu": "Mukozal Koruyucular",
+    "tip": "spot",
+    "soru": "Özellikle NSAİİ ilişkili ülserlerde kullanılan, mukus ve bikarbonatı artırıp asidi azaltan ancak uterus kontraksiyonu nedeniyle gebelikte kontrendike olan ilaç hangisidir?",
+    "cevap": "Misoprostol (Prostaglandin analoğu).",
+    "kontrast": "Sukralfat ile karıştırma: Sukralfat asidik ortamda polimerize olup ülser yüzeyinde 'bandaj' jel tabakası oluşturur; Misoprostol ise doğrudan prostaglandin reseptörlerini uyarır ve gebelikte kontrendikedir.",
+    "mekanizma": "Prostaglandin reseptör uyarısı -> Mukus ve bikarbonat artışı + Asit azalması (+ Uterus kontraksiyonu)",
+    "kaynak": "PEPTİK ÜLSER TEDAVİSİ.pdf"
+  },
+  {
+    "id": "pu-005",
+    "ders": "Peptik Ülser",
+    "konu": "Komplikasyonlar",
+    "tip": "spot",
+    "soru": "Peptik ülser hastalığının en sık görülen komplikasyonu ile en sık mortalite sebebi olan komplikasyonu hangileridir?",
+    "cevap": "En sık komplikasyon: Kanama. En sık mortalite sebebi: Perforasyon.",
+    "kontrast": "Üst GİS kanamalarının en sık nedeni peptik ülserdir (%30–50; duodenum/mide ülseri 4/1); ancak ölümcüllük açısından en sık mortalite nedeni perforasyondur.",
+    "mekanizma": "Ülser derinleşmesi -> Damar erozyonu (Kanama) veya Tüm duvar katmanlarının delinmesi (Perforasyon)",
+    "kaynak": "Peptik Ülser.pdf / GİS Kanamaları.pdf"
+  },
+  {
+    "id": "pu-006",
+    "ders": "Peptik Ülser",
+    "konu": "H. pylori Eradikasyonu",
+    "tip": "vaka",
+    "soru": "Endoskopisinde H. pylori pozitif peptik ülser saptanan bir hastada klaritromisin direncinin yüksek olduğu biliniyor. 10–14 günlük 'Bizmutlu Dörtlü Tedavi' rejiminde PPI'a ek olarak hangi ajanlar verilir?",
+    "secenekler": [
+      "A) Amoksisilin + Klaritromisin + Levofloksasin",
+      "B) Bizmut subsalisilat + Metronidazol + Tetrasiklin",
+      "C) Sukralfat + Amoksisilin + Klaritromisin",
+      "D) Bizmut subsalisilat + Misoprostol + Rifabutin",
+      "E) Famotidin + Klaritromisin + Metronidazol"
+    ],
+    "dogruIndex": 1,
+    "cevap": "B) Bizmut subsalisilat + Metronidazol + Tetrasiklin",
+    "kontrast": "Standart üçlü tedavi (PPI + Klaritromisin + Amoksisilin/Metronidazol) ile karıştırma; direnç yüksekliğinde bizmutlu dörtlü tedavi (PPI + Bizmut + Metronidazol + Tetrasiklin) seçilir.",
+    "mekanizma": "Bizmut (mukozal koruma + antimikrobiyal etki) + Çift antibiyotik + PPI (pH artışı ile antibiyotik etkinliği)",
+    "kaynak": "PEPTİK ÜLSER TEDAVİSİ.pdf / Peptik Ülser.pdf"
+  },
+  {
+    "id": "pu-007",
+    "ders": "Peptik Ülser",
+    "konu": "Stres Ülserleri",
+    "tip": "vaka",
+    "soru": "Geniş vücut yanığı nedeniyle yoğun bakımda izlenen kritik bir hastada mukoza kan akımının azalmasına sekonder gelişen akut stres ülseri aşağıdakilerden hangisidir?",
+    "secenekler": [
+      "A) Cushing ülseri",
+      "B) Curling ülseri",
+      "C) Cameron erozyonu",
+      "D) Mallory-Weiss yırtığı",
+      "E) Dieulafoy lezyonu"
+    ],
+    "dogruIndex": 1,
+    "cevap": "B) Curling ülseri",
+    "kontrast": "Şiddetli yanıklarda gelişen stres ülseri Curling ülseridir; Cushing ülseri ise kafa travması/santral sinir sistemi patolojileriyle ilişkilidir.",
+    "mekanizma": "Şiddetli yanık / Şok -> Mukoza kan akımında azalma -> Akut stres ülseri (Curling)",
+    "kaynak": "PEPTİK ÜLSER TEDAVİSİ.pdf / GİS Kanamaları.pdf"
+  },
+  {
+    "id": "pu-008",
+    "ders": "Peptik Ülser",
+    "konu": "NSAİİ Patogenezi",
+    "tip": "vaka",
+    "soru": "H. pylori negatif bir hastada kronik NSAİİ kullanımına bağlı peptik ülser gelişmesinin temel mekanizması aşağıdakilerden hangisidir?",
+    "secenekler": [
+      "A) Vagal tonusun aşırı artması ve pariyetal hücre hiperplazisi",
+      "B) COX-1 inhibisyonu ile mukozal prostaglandin E2 sentezinin azalması",
+      "C) Üreaz enzimi aracılığıyla amonyak üretilmesi",
+      "D) ECL hücrelerinden aşırı histamin salınımı",
+      "E) Alt özofagus sfinkter basıncının düşmesi"
+    ],
+    "dogruIndex": 1,
+    "cevap": "B) COX-1 inhibisyonu ile mukozal prostaglandin E2 sentezinin azalması",
+    "kontrast": "H. pylori üreaz ve CagA/VacA toksinleriyle hasar verirken, NSAİİ'ler COX-1'i inhibe ederek prostaglandinleri düşürür (mukus ve bikarbonat azalır, HCl artar) ve ayrıca analjezik etkileriyle ülser ağrısını maskeleyebilir.",
+    "mekanizma": "NSAİİ -> COX-1 inhibisyonu -> PG azalması -> Mukus, bikarbonat ve kan akımı düşüşü -> Ülser",
+    "kaynak": "PEPTİK ÜLSER TEDAVİSİ.pdf / 3-MİDE HASTALIKLARI.pdf"
+  }
+]
