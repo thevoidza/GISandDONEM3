@@ -201,7 +201,7 @@
   }
 
   function handleLocalJsonUpload(event) {
-    const file = event.target.files?.;
+    const file = event.target.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
