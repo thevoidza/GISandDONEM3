@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinik Refleks — Dönem 3 Aktif Hatırlama</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 34h8l4-12 6 20 4-8h6' stroke='%2338bdf8' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+</head>
+<body class="theme-dark">
+  <!-- Üst Gezinme ve Durum Çubuğu -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button type="button" class="brand-btn" id="btn-home" aria-label="Ana ekrana dön">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-text">Klinik Refleks</span>
+        <span class="brand-tag">Dönem 3</span>
+      </button>
+    </div>
+
+    <div class="topbar-stats" aria-label="Genel çalışma istatistikleri">
+      <div class="stat-pill" title="Toplam tamamlanan kart sayısı">
+        <span class="stat-label">Çözülen</span>
+        <strong class="stat-value" id="stat-total-solved">0</strong>
+      </div>
+      <div class="stat-pill stat-pill--warn" title="Tekrar sorulacaklar kuyruğu">
+        <span class="stat-label">Tekrar</span>
+        <strong class="stat-value" id="stat-review-count">0</strong>
+      </div>
+      <div class="stat-pill stat-pill--accent" title="Üst üste doğru bilinen seri">
+        <span class="stat-label">Seri</span>
+        <strong class="stat-value" id="stat-streak">0</strong>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="btn-focus-mode" title="Odak Modu (F)" aria-pressed="false">
+        Odak
+      </button>
+      <button type="button" class="icon-btn" id="btn-shortcuts" title="Klavye Kısayolları (?)">
+        Kısayollar
+      </button>
+      <button type="button" class="icon-btn icon-btn--danger" id="btn-reset-progress" title="Tüm yerel ilerlemeyi sıfırla">
+        Sıfırla
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- =====================================================
+         1. GÖRÜNÜM: DERS & MOD SEÇİM EKRANI (DASHBOARD)
+    ====================================================== -->
+    <section id="view-dashboard" class="view view--active" aria-labelledby="dashboard-title">
+      <div class="dashboard-hero">
+        <div>
+          <h1 id="dashboard-title">Aktif Hatırlama Masası</h1>
+          <p class="dashboard-subtitle">
+            Tek seferde tek kart. Önce zihninde tahmin et, sonra kontrast mührüyle kilitle.
+          </p>
+        </div>
+
+        <!-- Çalışma Modu Filtresi -->
+        <div class="mode-selector" role="group" aria-label="Çalışma modu seçimi">
+          <button type="button" class="mode-chip is-selected" data-mode="all">Tümü</button>
+          <button type="button" class="mode-chip" data-mode="spot">Spot / Refleks</button>
+          <button type="button" class="mode-chip" data-mode="vaka">5 Şıklı Vaka</button>
+          <button type="button" class="mode-chip mode-chip--warn" data-mode="review">Tekrar Kuyruğu</button>
+        </div>
+      </div>
+
+      <!-- Ders Kartları Grid'i (app.js tarafından data/manifest.json üzerinden doldurulur) -->
+      <div id="deck-grid" class="deck-grid" aria-live="polite">
+        <div class="deck-skeleton">Ders setleri yükleniyor...</div>
+      </div>
+
+      <!-- Yerel / Anlık JSON Test & İçe Aktarma Alanı -->
+      <aside class="local-loader" aria-label="Özel JSON seti yükle">
+        <div class="local-loader-info">
+          <strong>Anlık JSON Yükleyici</strong>
+          <span>GitHub'a yüklemeden elindeki bir <code>.json</code> kart dosyasını doğrudan tarayıcıda açabilirsin.</span>
+        </div>
+        <div class="local-loader-actions">
+          <label class="file-upload-btn" for="input-json-file">
+            JSON Dosyası Seç
+            <input type="file" id="input-json-file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =====================================================
+         2. GÖRÜNÜM: AKTİF ÇALIŞMA SAHNESİ
+    ====================================================== -->
+    <section id="view-study" class="view" hidden aria-label="Çalışma ekranı">
+      <!-- Üst İlerleme Şeridi -->
+      <div class="study-header">
+        <button type="button" class="btn-back" id="btn-back-dashboard">
+          ← Dersler
+        </button>
+
+        <div class="study-meta">
+          <span class="study-deck-name" id="study-deck-title">Ders Adı</span>
+          <span class="study-mode-badge" id="study-mode-badge">Spot Modu</span>
+        </div>
+
+        <div class="study-counter" id="study-counter">0 / 0</div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <!-- Kart Sahnesi (Geçiş Animasyonları Burada Oynar) -->
+      <div class="card-stage" id="card-stage">
+        <!-- A) 3D Çift Yüzlü Spot / Refleks Kartı -->
+        <div class="flashcard-scene" id="flashcard-scene">
+          <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Kartı çevirmek için tıklayın veya Boşluk tuşuna basın">
+            <!-- ÖN YÜZ -->
+            <div class="card-face card-face--front">
+              <div class="card-top-meta">
+                <span class="badge badge--topic" id="card-topic">Konu</span>
+                <span class="badge badge--type" id="card-type">SPOT</span>
+              </div>
+
+              <div class="card-body-center">
+                <p class="card-question" id="card-question">Soru yükleniyor...</p>
+              </div>
+
+              <div class="card-front-footer">
+                <button type="button" class="hint-toggle-btn" id="btn-hint-toggle" hidden>
+                  Mekanizma İpucu Göster
+                </button>
+                <div class="hint-box" id="card-hint-box" hidden></div>
+                <span class="flip-instruction">Cevabı görmek için tıkla veya <kbd>Space</kbd> bas</span>
+              </div>
+            </div>
+
+            <!-- ARKA YÜZ -->
+            <div class="card-face card-face--back">
+              <div class="card-top-meta">
+                <span class="badge badge--answer">NET CEVAP</span>
+                <span class="badge badge--source" id="card-source-badge">Slayt İçi</span>
+              </div>
+
+              <div class="card-answer-block">
+                <h2 class="card-answer-text" id="card-answer">Cevap</h2>
+              </div>
+
+              <!-- Tuzak / Kontrast Mührü -->
+              <div class="seal-box seal-box--contrast" id="card-contrast-box">
+                <span class="seal-title">Tuzak / Kontrast Mührü</span>
+                <p class="seal-text" id="card-contrast-text"></p>
+              </div>
+
+              <!-- Mekanizma Zinciri -->
+              <div class="seal-box seal-box--mechanism" id="card-mechanism-box">
+                <span class="seal-title">Mekanizma Zinciri</span>
+                <p class="seal-text" id="card-mechanism-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B) 5 Şıklı Vaka Sorusu Modu -->
+        <div class="mcq-card" id="mcq-card" hidden>
+          <div class="card-top-meta">
+            <span class="badge badge--topic" id="mcq-topic">Konu</span>
+            <span class="badge badge--type">5 ŞIKLI VAKA</span>
+          </div>
+
+          <p class="mcq-question" id="mcq-question">Vaka sorusu...</p>
+
+          <div class="mcq-options" id="mcq-options" role="radiogroup" aria-label="Şıklar">
+            <!-- app.js tarafından A-E butonları oluşturulur -->
+          </div>
+
+          <!-- Şık Seçildikten Sonra Açılan Geri Bildirim Alanı -->
+          <div class="mcq-feedback" id="mcq-feedback" hidden>
+            <div class="mcq-result-banner" id="mcq-result-banner"></div>
+            <div class="seal-box seal-box--contrast" id="mcq-contrast-box">
+              <span class="seal-title">Tuzak / Kontrast Mührü</span>
+              <p class="seal-text" id="mcq-contrast-text"></p>
+            </div>
+            <div class="seal-box seal-box--mechanism" id="mcq-mechanism-box">
+              <span class="seal-title">Mekanizma Zinciri</span>
+              <p class="seal-text" id="mcq-mechanism-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Aksiyon Butonları -->
+      <div class="study-controls">
+        <button type="button" class="btn-primary btn-reveal" id="btn-reveal">
+          Cevabı Göster <kbd>Space</kbd>
+        </button>
+
+        <div class="decision-group" id="decision-group" hidden>
+          <button type="button" class="btn-decision btn-decision--repeat" id="btn-repeat">
+            <span class="btn-title">Tekrar Sor</span>
+            <span class="btn-sub">Zor listesine al <kbd>1</kbd></span>
+          </button>
+
+          <button type="button" class="btn-decision btn-decision--skip" id="btn-skip">
+            <span class="btn-title">Geç</span>
+            <span class="btn-sub">Sıranın sonuna at <kbd>2</kbd></span>
+          </button>
+
+          <button type="button" class="btn-decision btn-decision--known" id="btn-known">
+            <span class="btn-title">Biliyordum</span>
+            <span class="btn-sub">Tamamlandı say <kbd>3</kbd></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. GÖRÜNÜM: OTURUM TAMAMLAMA ÖZETİ
+    ====================================================== -->
+    <section id="view-summary" class="view" hidden aria-labelledby="summary-title">
+      <div class="summary-card">
+        <span class="summary-badge">Oturum Tamamlandı</span>
+        <h2 id="summary-title">Bu Set Bitti</h2>
+        <p class="summary-subtitle" id="summary-subtitle">Performans özeti aşağıda.</p>
+
+        <div class="summary-grid">
+          <div class="summary-metric">
+            <span class="metric-label">Biliyordum</span>
+            <strong class="metric-value metric-value--good" id="sum-known">0</strong>
+          </div>
+          <div class="summary-metric">
+            <span class="metric-label">Tekrar Listesi</span>
+            <strong class="metric-value metric-value--warn" id="sum-repeat">0</strong>
+          </div>
+          <div class="summary-metric">
+            <span class="metric-label">Geçilen</span>
+            <strong class="metric-value" id="sum-skipped">0</strong>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="btn-retry-repeat" hidden>
+            Sadece Tekrar Listesini Çalış
+          </button>
+          <button type="button" class="btn-secondary" id="btn-summary-restart">
+            Seti Baştan Çöz
+          </button>
+          <button type="button" class="btn-ghost" id="btn-summary-home">
+            Derslere Dön
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Klavye Kısayolları Penceresi -->
+  <div class="modal-backdrop" id="modal-shortcuts" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">Klavye Kısayolları</h3>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Kapat">✕</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><span>Kartı çevir / Cevabı göster</span><kbd>Space</kbd></li>
+        <li><span>Tekrar Sor (Zor listesine ekle)</span><kbd>1</kbd></li>
+        <li><span>Geç (Sona at)</span><kbd>2</kbd></li>
+        <li><span>Biliyordum (Tamamla)</span><kbd>3</kbd></li>
+        <li><span>5 Şıklı Modda Şık Seçimi</span><kbd>A–E</kbd></li>
+        <li><span>Odak Modunu Aç/Kapat</span><kbd>F</kbd></li>
+        <li><span>Ders Seçimine Dön</span><kbd>Esc</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bildirim Kutusu -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
